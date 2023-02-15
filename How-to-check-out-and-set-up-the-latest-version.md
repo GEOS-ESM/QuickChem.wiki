@@ -8,9 +8,13 @@ cd GEOSgcm/
 git checkout remotes/origin/feature/mmanyin/QUICKCHEM_v1  
 parallel_build.csh -mepo -walltime 00:50:00 -q debug -account s1043 -no-tar  
 
-To set up an ECCOH experiment,  first run gcm_setup.  Then edit these 4 files:  
+To set up an ECCOH experiment,  first run gcm_setup.  
+If running with AMIP emissions,  
+  /bin/cp \<sandbox\>/install/etc/AMIP/Chem_Registry.rc  RC/  
 
-===== $GEOSDIR/etc/AMIP/Chem_Registry.rc  (if running with EMISSIONS = AMIP, otherwise edit the copy under RC/)
+Then edit these 5 files:  
+
+===== RC/Chem_Registry.rc
 
   doing_CH4: **yes**
 
@@ -19,6 +23,10 @@ To set up an ECCOH experiment,  first run gcm_setup.  Then edit these 4 files:
   Add this as the first entry in variable_table_CH4:  
   **CH4            'mol mol-1'  Methane**
 
+===== gcm_run.j  
+
+  Add this line before the section "Rename big ExtData files"  
+  /bin/ln -sf $EXPDIR/RC/Chem_Registry.rc  .  
 
 ===== RC/GEOS_ChemGridComp.rc  
 
