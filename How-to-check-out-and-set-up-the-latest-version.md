@@ -61,3 +61,5 @@ Otherwise set it to F .
   OH_IMPORT_RESTART_FILE:                 oh_import_rst  
   OH_IMPORT_CHECKPOINT_FILE:              oh_import_checkpoint  
   OH_IMPORT_CHECKPOINT_TYPE:              default  
+
+===== ALSO you may want to edit HISTORY.rc  to include fields such as  'GOCART::CH4' and 'GOCART::CO'  from GOCART, and 'OH' from OH  
