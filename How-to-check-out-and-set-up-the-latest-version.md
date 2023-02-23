@@ -8,6 +8,12 @@ cd GEOSgcm/
 git checkout remotes/origin/feature/mmanyin/QUICKCHEM_v1  
 parallel_build.csh -mepo -walltime 00:50:00 -q debug -account s1043 -no-tar  
 
+To gain access to the latest QuickChem features:  
+pushd src/Components/@GEOSgcm_GridComp/GEOSagcm_GridComp/GEOSphysics_GridComp/@GEOSchem_GridComp/@QuickChem  
+git checkout remotes/origin/main  
+popd  
+parallel_build.csh -mepo -walltime 00:20:00 -q debug -account s1043 -no-tar  
+
 To set up an ECCOH experiment,  first run gcm_setup.  
 If running with AMIP emissions,  
   /bin/cp \<sandbox\>/install/etc/AMIP/Chem_Registry.rc  RC/  
