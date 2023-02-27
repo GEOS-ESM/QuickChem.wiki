@@ -15,10 +15,12 @@ popd
 parallel_build.csh -mepo -walltime 00:20:00 -q debug -account s1043 -no-tar  
 
 To set up an ECCOH experiment,  first run gcm_setup.  
+Be sure to ask for Cascade Lake nodes.
+
 If running with AMIP emissions,  
   /bin/cp \<sandbox\>/install/etc/AMIP/Chem_Registry.rc  RC/  
 
-Then edit these 5 files:  
+Then edit these 6 files:  
 
 ===== RC/Chem_Registry.rc
 
@@ -30,7 +32,10 @@ Then edit these 5 files:
   **CH4            'mol mol-1'  Methane**
 
 ===== gcm_run.j  
-
+  
+  Change the SLURM constraint to be:  
+  #SBATCH --constraint="cssro&cas"  
+  
   Add this line before the section "Rename big ExtData files"  
   /bin/ln -sf $EXPDIR/RC/Chem_Registry.rc  .  
 
@@ -68,4 +73,9 @@ Otherwise set it to F .
   OH_IMPORT_CHECKPOINT_FILE:              oh_import_checkpoint  
   OH_IMPORT_CHECKPOINT_TYPE:              default  
 
+===== RC/OH_GridComp_ExtData.rc  
+  
+vi command:  
+%s+/discover/nobackup/projects/gmao/merra2_gmi/pub+/css/merra2gmi/pub+  
+  
 ===== ALSO you may want to edit HISTORY.rc  to include fields such as  'GOCART::CH4' and 'GOCART::CO'  from GOCART, and 'OH' from OH  
