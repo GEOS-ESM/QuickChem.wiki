@@ -6,8 +6,8 @@ cd QUICKCHEM_2022-07-26/
 git clone git@github.com:GEOS-ESM/GEOSgcm.git  
 cd GEOSgcm/  
 git checkout remotes/origin/feature/mmanyin/QUICKCHEM_v1  
-parallel_build.csh -mepo -walltime 00:50:00 -q debug -account s1043 -no-tar  
-
+mepo clone  
+  
 To gain access to the latest QuickChem features:  
 pushd src/Components/@GEOSgcm_GridComp/GEOSagcm_GridComp/GEOSphysics_GridComp/@GEOSchem_GridComp/@QuickChem  
 git checkout remotes/origin/main  
