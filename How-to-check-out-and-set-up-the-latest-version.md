@@ -12,7 +12,7 @@ To gain access to the latest QuickChem features:
 pushd src/Components/@GEOSgcm_GridComp/GEOSagcm_GridComp/GEOSphysics_GridComp/@GEOSchem_GridComp/@QuickChem  
 git checkout remotes/origin/main  
 popd  
-parallel_build.csh -mepo -walltime 00:20:00 -q debug -account s1043 -no-tar  
+parallel_build.csh -mepo -walltime 00:50:00 -q debug -account s1043 -no-tar  
 
 To set up an ECCOH experiment,  first run gcm_setup.  
 Be sure to ask for Cascade Lake nodes.
