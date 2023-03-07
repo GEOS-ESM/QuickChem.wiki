@@ -1,5 +1,5 @@
 As of March 6, 2023  
-These commands will clone and build the most recent release of QuickChem:  
+These commands will clone and build the most recent release of QuickChem (v1.1.0):  
 
 mkdir QUICKCHEM_2023-03-06  
 cd QUICKCHEM_2023-03-06/  
