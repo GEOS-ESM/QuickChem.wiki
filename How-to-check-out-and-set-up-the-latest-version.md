@@ -1,18 +1,25 @@
 As of March 6, 2023  
-These commands will clone and build the most recent release of QuickChem (v1.1.0):  
+These commands will clone and build the most recent version of QuickChem within GEOS at NCCS:  
 
-mkdir QUICKCHEM_2023-03-06  
-cd QUICKCHEM_2023-03-06/  
+mkdir QUICKCHEM_2024-05-24  
+cd QUICKCHEM_2024-05-24/  
 git clone git@github.com:GEOS-ESM/GEOSgcm.git  
 cd GEOSgcm/  
 git checkout remotes/origin/feature/mmanyin/QUICKCHEM_DEV  
-parallel_build.csh -mepo -walltime 00:50:00 -q debug -account s1043 -no-tar  
 
-To set up an ECCOH experiment,  first run gcm_setup.  
-Be sure to ask for Cascade Lake nodes.
+To compile for SLES15 / Milans:
+parallel_build.csh -mepo -walltime 00:50:00 -q debug -account s1043 -no-tar -mil
+
+To compile for SLES12 / CascadeLakes:
+parallel_build.csh -mepo -walltime 00:50:00 -q debug -account s1043 -no-tar -cas
+
+To set up an ECCOH experiment,  first run gcm_setup. 
+It is located in install-SLES15/bin/  for Milans,  install-SLES12/bin/  for CascadeLakes. 
+
+Change to the Experiment directory.
 
 If running with AMIP emissions,  
-  /bin/cp \<sandbox\>/install/etc/AMIP/Chem_Registry.rc  RC/  
+  /bin/cp \<sandbox\>/install-SLES15/etc/AMIP/Chem_Registry.rc  RC/  
 
 Then edit these 5 files:  
 
@@ -28,7 +35,8 @@ Then edit these 5 files:
 ===== gcm_run.j  
   
   Change the SLURM constraint to be:  
-  #SBATCH --constraint="cssro&cas"  
+  #SBATCH --constraint="cssro&mil"   for SLES15
+  #SBATCH --constraint="cssro&cas"   for SLES12
   
   Add this line before the section "Rename big ExtData files"  
   /bin/ln -sf $EXPDIR/RC/Chem_Registry.rc  .  
