@@ -1,4 +1,4 @@
-As of March 6, 2023  
+As of May 24, 2024  
 These commands will clone and build the most recent version of QuickChem within GEOS at NCCS:  
 
 mkdir QUICKCHEM_2024-05-24  
