@@ -8,10 +8,12 @@ cd GEOSgcm/
 git checkout remotes/origin/feature/mmanyin/QUICKCHEM_DEV  
 
 To compile for SLES15 / Milans:
-parallel_build.csh -mepo -walltime 00:50:00 -q debug -account s1043 -no-tar -mil
+
+   parallel_build.csh -mepo -walltime 00:50:00 -q debug -account s1043 -no-tar -mil
 
 To compile for SLES12 / CascadeLakes:
-parallel_build.csh -mepo -walltime 00:50:00 -q debug -account s1043 -no-tar -cas
+
+   parallel_build.csh -mepo -walltime 00:50:00 -q debug -account s1043 -no-tar -cas
 
 To set up an ECCOH experiment,  first run gcm_setup. 
 It is located in install-SLES15/bin/  for Milans,  install-SLES12/bin/  for CascadeLakes. 
