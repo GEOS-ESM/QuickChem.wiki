@@ -34,12 +34,15 @@ Then edit these 5 files:
 
 ===== gcm_run.j  
   
-  Change the SLURM constraint to be:  
-  #SBATCH --constraint="cssro&mil"   for SLES15
-  #SBATCH --constraint="cssro&cas"   for SLES12
+  Change the SLURM constraint to be: 
+ 
+     #SBATCH --constraint="cssro&mil"   for SLES15
+
+     #SBATCH --constraint="cssro&cas"   for SLES12
   
   Add this line before the section "Rename big ExtData files"  
-  /bin/ln -sf $EXPDIR/RC/Chem_Registry.rc  .  
+
+     /bin/ln -sf $EXPDIR/RC/Chem_Registry.rc  .  
 
 ===== RC/GEOS_ChemGridComp.rc  
 
@@ -63,7 +66,7 @@ Otherwise set it to F .
   ADD THESE:  
   \# How often to run OH:  
   OH_DT: 3600  
-  \# Set this to the HEARTBEAT in order to run OH during the first timestep of each OH_DT interval:  
+  \# Set this to the HEARTBEAT (in _hhmmss_ format) in order to run OH during the first timestep of each OH_DT interval:  
   OH_REFERENCE_TIME: 000730  
 
   UNCOMMENT THESE:  
