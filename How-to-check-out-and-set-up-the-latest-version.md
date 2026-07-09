@@ -62,6 +62,10 @@ spinup_24hr_imports: T
 
 Otherwise set it to F .  
 
+As for the XGBoost file, there are now 12 monthly files stored on GMAO shared space, so:
+
+XGBoostFile: ExtData/chemistry/XGBoost/v1.6.0/OH/xgboh_UpDwnALBUVSZAAll_NoGMIALB_NoScale_NoRegressor_NewXGB_M%m2.model
+
 
 ===== AGCM.rc
 
